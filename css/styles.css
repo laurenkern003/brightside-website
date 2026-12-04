@@ -687,3 +687,7 @@ main.page-request ~ .mobile-cta { display: none; }
 .home-estimate__meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1.4rem; margin-top: 1.2rem; font-size: .9rem; color: var(--muted); }
 .home-estimate__meta a { color: var(--forest); font-weight: 600; }
 @media (max-width: 640px) { .home-estimate__card { padding: .4rem; border-radius: var(--radius); } }
+
+/* Footer: nearby town links */
+.footer__more { margin: .7rem 0 0; font-size: .82rem !important; line-height: 1.7 !important; opacity: .9; }
+.footer__more a { white-space: nowrap; }
