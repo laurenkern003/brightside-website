@@ -703,3 +703,10 @@ main.page-request ~ .mobile-cta { display: none; }
 .sponsor-badge--about { margin: 0 0 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--linen); border-radius: var(--radius); font-size: .92rem; line-height: 1.55; color: var(--muted); }
 .sponsor-badge--about strong { color: var(--ink); font-weight: 600; }
 .prose .sponsor-badge--about { margin-top: 1.8rem; }
+.article > blockquote { margin: 2rem 0; padding: 1.4rem 1.6rem; border-left: 3px solid var(--sage); background: var(--cream); border-radius: 0 var(--radius) var(--radius) 0; }
+.article > blockquote p { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.55; color: var(--cocoa); font-style: italic; }
+.article > blockquote cite { display: block; margin-top: .6rem; font-family: var(--font-body); font-style: normal; font-size: .9rem; color: var(--muted); }
+.prose .signature { margin-top: 1.5rem; }
+.article-figure { margin: 2.2rem auto; max-width: 520px; }
+.article-figure img { width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.article-figure figcaption { margin-top: .75rem; font-size: .88rem; color: var(--muted); text-align: center; }
