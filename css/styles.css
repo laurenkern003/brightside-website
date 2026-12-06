@@ -694,3 +694,12 @@ main.page-request ~ .mobile-cta { display: none; }
 /* Footer: nearby town links */
 .footer__more { margin: .7rem 0 0; font-size: .82rem !important; line-height: 1.7 !important; opacity: .9; }
 .footer__more a { white-space: nowrap; }
+
+/* ---------- WIN NWA sponsor badge ---------- */
+.sponsor-badge { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: inherit; }
+.sponsor-badge img { flex: none; border-radius: 50%; transition: transform .5s cubic-bezier(.25,.46,.3,1); }
+.sponsor-badge:hover img { transform: scale(1.05); }
+.sponsor-badge--footer { margin-top: 1.4rem; font-size: .8rem; line-height: 1.4; letter-spacing: .02em; }
+.sponsor-badge--about { margin: 0 0 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--linen); border-radius: var(--radius); font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.sponsor-badge--about strong { color: var(--ink); font-weight: 600; }
+.prose .sponsor-badge--about { margin-top: 1.8rem; }
