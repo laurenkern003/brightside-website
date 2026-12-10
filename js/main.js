@@ -234,4 +234,33 @@
       new IntersectionObserver(function (en) { box.classList.toggle('is-tucked', en[0].isIntersecting && !isOpen); }, { threshold: 0.15 }).observe(est);
     }
   })();
+
+  /* ---- Estimate page: confirm the choice a visitor made before arriving ---- */
+  (function () {
+    var note = document.querySelector('.choice-note');
+    if (!note) return;
+    var q = new URLSearchParams(location.search);
+    var svc = q.get('service'), freq = q.get('frequency');
+    var freqs = { 'weekly': 'Weekly', 'bi-weekly': 'Bi-Weekly', 'monthly': 'Monthly' };
+    var svcs = {
+      'deep-clean': ['a deep clean', 'Choose Deep Clean in the form below and we’ll send your flat-rate estimate, usually within a day.'],
+      'move-in-out': ['a move in/out clean', 'Choose Move In/Out in the form below and we’ll work around your move date.'],
+      'post-construction': ['a post-construction clean', 'Choose Post-Construction in the form below and we’ll plan around your project timeline.']
+    };
+    var title, body;
+    if (freqs[freq]) {
+      title = 'You chose ' + freqs[freq].toLowerCase() + ' care.';
+      body = 'Your second clean is 50% off. Select ' + freqs[freq].replace('-', '\u2011') + ' in the form below to lock it in.';
+    } else if (svc === 'recurring') {
+      title = 'You chose recurring care.';
+      body = 'Your second clean is 50% off. Select weekly, bi-weekly or monthly in the form below to lock it in.';
+    } else if (svcs[svc]) {
+      title = 'You chose ' + svcs[svc][0] + '.';
+      body = svcs[svc][1];
+    } else return;
+    var mark = document.createElement('span'); mark.className = 'choice-note__mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = '✓';
+    var txt = document.createElement('p'); var b = document.createElement('strong'); b.textContent = title;
+    txt.appendChild(b); txt.appendChild(document.createTextNode(' ' + body));
+    note.appendChild(mark); note.appendChild(txt); note.hidden = false;
+  })();
 })();
