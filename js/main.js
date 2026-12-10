@@ -263,4 +263,15 @@
     txt.appendChild(b); txt.appendChild(document.createTextNode(' ' + body));
     note.appendChild(mark); note.appendChild(txt); note.hidden = false;
   })();
+
+  /* Before/after sliders */
+  (function () {
+    var sliders = document.querySelectorAll('[data-ba] .ba__range');
+    Array.prototype.forEach.call(sliders, function (r) {
+      var frame = r.parentNode;
+      var set = function () { frame.style.setProperty('--pos', r.value + '%'); r.setAttribute('aria-valuetext', 'Before photo showing ' + r.value + '%'); };
+      r.addEventListener('input', set);
+      set();
+    });
+  })();
 })();
