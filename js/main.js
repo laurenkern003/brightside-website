@@ -146,4 +146,92 @@
 
   /* ---- Footer year ---- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---- "Did you know?" estimate nudge (bottom corner, rotating messages + mini form) ---- */
+  (function () {
+    var box = document.querySelector('.nudge');
+    if (!box || document.querySelector('main.page-request')) return;
+    var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+    if (store.get('bs-nudge-closed')) return;
+
+    var seg = (location.pathname.split('/')[1] || '');
+    var city = 'Northwest Arkansas';
+    if (/-ar$/.test(seg)) {
+      city = seg.replace(/-ar$/, '').split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+    }
+    var local = city !== 'Northwest Arkansas';
+    var r = box.getAttribute('data-rating'), n = box.getAttribute('data-reviews');
+    var msgs = [
+      ['Did you know?', 'Brightside is trusted ' + (local ? 'in ' + city : 'across Northwest Arkansas') + ' with a ' + r + ' Google rating from ' + n + ' families.'],
+      ['The Recurring Care Reward', 'Commit to a recurring schedule and your second clean is 50% off.'],
+      ['Fully protected', 'We\'re covered by workers\' comp and insurance, so your home is protected.'],
+      ['We bring everything', 'We bring all the supplies and tools. Nothing needed from you.'],
+      ['Vetted, always', 'Every cleaner comes with a clean background check.'],
+      ['Same results, every time', 'We follow standardized checklists, so your home gets the same results every visit.'],
+      ['Non-toxic, always', 'Every ' + (local ? city + ' ' : '') + 'home gets natural Branch Basics products, safe for kids and pets.'],
+      ['Did you know?', '600+ Northwest Arkansas homes cleaned and counting.']
+    ];
+
+    var openBtn = box.querySelector('.nudge__open'), panel = box.querySelector('.nudge__panel');
+    var kicker = box.querySelector('.nudge__kicker'), msg = box.querySelector('.nudge__msg');
+    var copy = box.querySelector('.nudge__copy');
+    var i = 0, shown = 0, timer = null, paused = false, isOpen = false;
+    kicker.textContent = msgs[0][0]; msg.textContent = msgs[0][1];
+
+    // Pre-select the service that matches the page being viewed
+    var svcMap = { 'deep-cleaning': 'deep-clean', 'move-in-move-out-cleaning': 'move-in-out', 'post-construction-cleaning': 'post-construction' };
+    var sub = location.pathname.split('/')[2] || '';
+    if (svcMap[sub]) { var pre = box.querySelector('input[value="' + svcMap[sub] + '"]'); if (pre) pre.checked = true; }
+
+    function swap() {
+      if (paused || isOpen) return;
+      shown++;
+      // One full pass through the messages, then settle on the first one
+      if (shown >= msgs.length) { clearInterval(timer); timer = null; }
+      i = (i + 1) % msgs.length;
+      if (reduceMotion) { kicker.textContent = msgs[i][0]; msg.textContent = msgs[i][1]; return; }
+      copy.classList.add('is-fading');
+      setTimeout(function () { kicker.textContent = msgs[i][0]; msg.textContent = msgs[i][1]; copy.classList.remove('is-fading'); }, 350);
+    }
+    function show() {
+      if (box.classList.contains('is-in') || store.get('bs-nudge-closed')) return;
+      box.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+      timer = setInterval(swap, 6500);
+    }
+    function setOpen(open) {
+      isOpen = open;
+      panel.hidden = !open;
+      box.classList.toggle('is-open', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (open) { var first = panel.querySelector('input:checked') || panel.querySelector('input'); if (first) first.focus(); }
+      else openBtn.focus();
+    }
+    function close() {
+      store.set('bs-nudge-closed', '1');
+      if (timer) clearInterval(timer);
+      box.classList.remove('is-in');
+      setTimeout(function () { box.hidden = true; }, reduceMotion ? 0 : 500);
+    }
+
+    openBtn.addEventListener('click', function () { setOpen(true); });
+    box.querySelector('.nudge__close:not(.nudge__close--panel)').addEventListener('click', close);
+    box.querySelector('.nudge__close--panel').addEventListener('click', function () { setOpen(false); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) setOpen(false); });
+    ['mouseenter', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function () { paused = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { box.addEventListener(ev, function () { paused = false; }); });
+
+    // Appear after a short read or a bit of scrolling, whichever comes first
+    var t = setTimeout(show, 9000);
+    window.addEventListener('scroll', function onS() {
+      if (window.scrollY > window.innerHeight * 0.9) { clearTimeout(t); show(); window.removeEventListener('scroll', onS); }
+    }, { passive: true });
+
+    // Step aside while the full estimate form is on screen
+    var est = document.getElementById('estimate');
+    if (est && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { box.classList.toggle('is-tucked', en[0].isIntersecting && !isOpen); }, { threshold: 0.15 }).observe(est);
+    }
+  })();
 })();

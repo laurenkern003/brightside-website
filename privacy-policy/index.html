@@ -27,11 +27,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
   <link rel="preload" as="image" imagesrcset="/images/hero-480.webp 480w, /images/hero-960.webp 960w, /images/hero-1600.webp 1600w, /images/hero-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="/css/styles.css?v=56168bde">
+  <link rel="stylesheet" href="/css/styles.css?v=75f560b4">
   <script>document.documentElement.classList.add('js')</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYB2XP9CKP"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HYB2XP9CKP');</script>
-  <script src="/js/main.js?v=4b138521" defer></script>
+  <script src="/js/main.js?v=52c573e7" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://brightsidecleaningnwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://brightsidecleaningnwa.com/privacy-policy/"}]}</script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -179,6 +179,33 @@
     <span><a href="/work-with-us/">Work with us as an independent cleaning professional</a> &nbsp;·&nbsp; <a href="/privacy-policy/">Privacy Policy</a></span>
   </div>
 </footer>
+
+<aside class="nudge" aria-label="Free estimate" data-rating="5.0" data-reviews="45+" hidden>
+  <div class="nudge__toast">
+    <button class="nudge__open" type="button" aria-expanded="false" aria-controls="nudge-panel">
+      <img class="nudge__logo" src="/images/logo-160.webp" alt="" width="44" height="44">
+      <span class="nudge__copy"><span class="nudge__kicker">Did you know?</span><span class="nudge__msg">Brightside has a 5.0 Google rating from 45+ Northwest Arkansas families.</span><span class="nudge__cta">Get a free estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+    </button>
+    <button class="nudge__close" type="button" aria-label="Close this message"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="nudge__panel" id="nudge-panel" hidden>
+    <div class="nudge__head">
+      <p class="nudge__title">Your free estimate</p>
+      <button class="nudge__close nudge__close--panel" type="button" aria-label="Close the estimate form"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <form class="nudge__form" action="/request-an-estimate/" method="get" data-cta="nudge-form">
+      <fieldset>
+        <legend>What can we help with?</legend>
+        <label><input type="radio" name="service" value="recurring" checked><span>Recurring care <small>2nd clean 50% off</small></span></label>
+        <label><input type="radio" name="service" value="deep-clean"><span>Deep clean</span></label>
+        <label><input type="radio" name="service" value="move-in-out"><span>Move in/out</span></label>
+        <label><input type="radio" name="service" value="post-construction"><span>Post-construction</span></label>
+      </fieldset>
+      <button class="btn nudge__submit" type="submit">Get My Free Estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="nudge__alt">Free and no obligation. Prefer to talk? <a href="tel:+14798793024" data-call="nudge">(479) 879-3024</a></p>
+    </form>
+  </div>
+</aside>
 
 <div class="mobile-cta">
   <a class="btn btn--outline" href="tel:+14798793024" data-call="sticky-bar"><svg aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
