@@ -861,3 +861,16 @@ main.page-request ~ .mobile-cta { display: none; }
 @media (max-width: 900px) { .ba-row .ba__frame { aspect-ratio: 1; } }
 .finish__areas { max-width: 640px; margin: clamp(1.75rem, 3vw, 2.25rem) auto 0; text-align: center; font-size: .95rem; color: var(--muted); }
 .finish__areas a { color: var(--forest); text-decoration: underline; text-decoration-color: var(--sage); text-underline-offset: 3px; }
+
+/* ---------- Gift cards + text links ---------- */
+.services__compare { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; }
+.gift__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.gift__card { background: var(--cream); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.2rem); }
+.gift__card h3 { font-size: var(--step-2); }
+.gift__card .btn { width: 100%; }
+.gift__note { margin: .8rem 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
+@media (max-width: 900px) { .gift__grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .mobile-cta { grid-template-columns: auto auto 1fr; }
+  .mobile-cta .btn--outline { padding-left: .85rem; padding-right: .85rem; }
+}

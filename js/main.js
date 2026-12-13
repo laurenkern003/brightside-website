@@ -76,8 +76,13 @@
 
   /* ---- Conversion tracking: estimate & call clicks (works once Google Analytics / gtag is added) ---- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-cta], [data-call], [data-apply]');
+    var el = e.target.closest('[data-cta], [data-call], [data-apply], [data-text], [data-gift]');
     if (!el || typeof window.gtag !== 'function') return;
+    if (el.hasAttribute('data-text') || el.hasAttribute('data-gift')) {
+      var isText = el.hasAttribute('data-text');
+      window.gtag('event', isText ? 'text_click' : 'gift_card_click', { cta_location: el.getAttribute(isText ? 'data-text' : 'data-gift'), page_path: window.location.pathname, transport_type: 'beacon' });
+      return;
+    }
     if (el.hasAttribute('data-apply')) {
       window.gtag('event', 'apply_click', { cta_location: el.getAttribute('data-apply'), page_path: window.location.pathname, transport_type: 'beacon' });
       return;
