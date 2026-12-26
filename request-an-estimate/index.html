@@ -27,11 +27,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
   <link rel="preload" as="image" imagesrcset="/images/hero-480.webp 480w, /images/hero-960.webp 960w, /images/hero-1600.webp 1600w, /images/hero-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="/css/styles.css?v=7d30f6a7">
+  <link rel="stylesheet" href="/css/styles.css?v=b15d4319">
   <script>document.documentElement.classList.add('js')</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYB2XP9CKP"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HYB2XP9CKP');</script>
-  <script src="/js/main.js?v=3db08987" defer></script>
+  <script src="/js/main.js?v=34dd327e" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://brightsidecleaningnwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Request an Estimate", "item": "https://brightsidecleaningnwa.com/request-an-estimate/"}]}</script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -107,7 +107,36 @@
   </div>
 </section>
 
-<section class="section request" aria-label="Estimate request form">
+<section class="section section--tight book-paths" aria-labelledby="book-paths-title">
+  <div class="container">
+    <header class="section-head" data-reveal><span class="eyebrow">Two ways to begin</span><h2 id="book-paths-title">How would you like <em>to begin?</em></h2></header>
+    <div class="book-paths__grid">
+      <div class="gift__card book-paths__card book-paths__card--feature" data-reveal>
+        <h3>Reserve recurring care</h3>
+        <p>Weekly, bi-weekly or monthly care for homes up to 3,500 sq ft. Choose your home size and your preferred dates, and we'll confirm your date and cleaner within one business day.</p>
+        <ul class="checklist checklist--single">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Transparent starting rates, from $180</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Choose your preferred dates</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Familiar faces, visit after visit</li>
+        </ul>
+        <a class="btn" href="https://clienthub.getjobber.com/hubs/981c45da-45d1-4c29-a883-a299637f203f/public/requests/5472818/new" target="_blank" rel="noopener" data-book="request-reserve">Reserve your time <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <p class="book-paths__note">Your card is saved securely and only charged once your date is confirmed: a 50% deposit that goes toward your first clean.</p>
+      </div>
+      <div class="gift__card book-paths__card" data-reveal style="--d:.1s">
+        <h3>Request a tailored estimate</h3>
+        <p>For deep cleans, move-ins and move-outs, post-construction or homes over 3,500 sq ft. Our local team reviews your home and sends a flat rate.</p>
+        <ul class="checklist checklist--single">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Deep cleans from $450</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> A flat rate, never an algorithm</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Usually within the hour on weekdays</li>
+        </ul>
+        <a class="btn btn--outline" href="#estimate-form" data-cta="request-path-estimate">Request an estimate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section request" id="estimate-form" aria-label="Estimate request form">
   <div class="container request__grid">
     <div class="request__form" data-reveal>
       <div class="choice-note" role="status" hidden></div>
