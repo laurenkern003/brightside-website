@@ -898,3 +898,5 @@ main.page-request ~ .mobile-cta { display: none; }
 .book-paths__card .btn { margin-top: auto; }
 .book-paths__card--feature { box-shadow: inset 0 0 0 1px rgba(44, 93, 64, .35); }
 .book-paths__note { font-size: .8rem; color: var(--muted); margin: .8rem 0 0; text-align: center; }
+.reward__alt { font-size: .85rem; color: var(--muted); margin: .7rem 0 0; }
+.reward__alt a { color: var(--forest); text-decoration: underline; text-underline-offset: 2px; }
