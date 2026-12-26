@@ -273,14 +273,37 @@
     note.appendChild(mark); note.appendChild(txt); note.hidden = false;
   })();
 
-  /* Before/after sliders */
+  /* Before/after: soft crossfade, reveals the after photo when scrolled into view */
   (function () {
-    var sliders = document.querySelectorAll('[data-ba] .ba__range');
-    Array.prototype.forEach.call(sliders, function (r) {
-      var frame = r.parentNode;
-      var set = function () { frame.style.setProperty('--pos', r.value + '%'); r.setAttribute('aria-valuetext', 'Before photo showing ' + r.value + '%'); };
-      r.addEventListener('input', set);
-      set();
+    var figs = document.querySelectorAll('[data-ba]');
+    if (!figs.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var show = function (fig, state) {
+      fig.setAttribute('data-state', state);
+      fig.querySelector('.ba__layer--before').setAttribute('aria-hidden', state === 'before' ? 'false' : 'true');
+      fig.querySelector('.ba__layer--after').setAttribute('aria-hidden', state === 'after' ? 'false' : 'true');
+      Array.prototype.forEach.call(fig.querySelectorAll('[data-ba-show]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-ba-show') === state ? 'true' : 'false');
+      });
+    };
+    var io = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var fig = en.target;
+        setTimeout(function () { if (!fig.hasAttribute('data-touched')) show(fig, 'after'); }, 900);
+      });
+    }, { threshold: 0.6 }) : null;
+    Array.prototype.forEach.call(figs, function (fig) {
+      var toggle = fig.querySelector('.ba__toggle');
+      toggle.hidden = false;
+      fig.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-ba-show]');
+        if (!b) return;
+        fig.setAttribute('data-touched', '');
+        show(fig, b.getAttribute('data-ba-show'));
+      });
+      if (io) { show(fig, 'before'); io.observe(fig); } else { show(fig, 'after'); }
     });
   })();
 })();
